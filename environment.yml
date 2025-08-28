@@ -1,0 +1,161 @@
+# Conda Environment Configuration for Make Data Count ML Project
+# Alternative to requirements.txt for conda users
+
+name: mdc-ml
+channels:
+  - conda-forge
+  - pytorch
+  - huggingface
+  - defaults
+
+dependencies:
+  # Python version
+  - python=3.10.12
+
+  # Core Data Science Stack
+  - numpy=1.24.3
+  - pandas=2.0.3
+  - scipy=1.11.1
+
+  # Machine Learning Libraries
+  - scikit-learn=1.3.0
+  - joblib=1.3.1
+
+  # Deep Learning and Transformers
+  - pytorch=2.0.1
+  - pytorch-cuda=11.8  # For CUDA support
+  - tokenizers=0.13.3
+
+  # Text Processing
+  - nltk=3.8.1
+  - spacy=3.6.1
+
+  # Document Processing
+  - lxml=4.9.3
+  - beautifulsoup4=4.12.2
+
+  # Visualization
+  - matplotlib=3.7.2
+  - seaborn=0.12.2
+  - plotly=5.15.0
+
+  # Statistical Analysis
+  - statsmodels=0.14.0
+
+  # Configuration and Utilities
+  - pyyaml=6.0.1
+  - click=8.1.6
+  - tqdm=4.65.0
+
+  # Testing and Quality
+  - pytest=7.4.0
+  - pytest-cov=4.1.0
+  - black=23.7.0
+  - flake8=6.0.0
+
+  # Jupyter Environment
+  - jupyter=1.0.0
+  - jupyterlab=4.0.5
+  - ipywidgets=8.0.7
+
+  # System Monitoring
+  - psutil=5.9.5
+
+  # Development Tools
+  - ipdb=0.13.13
+
+  # Pip dependencies (not available in conda)
+  - pip
+  - pip:
+    # Transformers and HuggingFace
+    - transformers==4.31.0
+    - datasets==2.14.4
+    
+    # XGBoost
+    - xgboost==1.7.6
+    
+    # PDF Processing
+    - pdfminer.six==20221105
+    - PyPDF2==3.0.1
+    - pymupdf==1.23.3
+    
+    # Model Interpretability
+    - shap==0.42.1
+    - lime==0.2.0.1
+    
+    # MLOps and Experiment Tracking
+    - mlflow==2.5.0
+    - wandb==0.15.8
+    
+    # Additional Statistical Tools
+    - pingouin==0.5.3
+    
+    # Data Validation
+    - great-expectations==0.17.12
+    - pandera==0.15.2
+    
+    # Web Framework
+    - fastapi==0.101.0
+    - uvicorn==0.23.2
+    - pydantic==2.1.1
+    
+    # Cloud Storage
+    - boto3==1.28.25
+    - google-cloud-storage==2.10.0
+    - azure-storage-blob==12.17.0
+    
+    # Additional Development Tools
+    - python-dotenv==1.0.0
+    - rich==13.4.2
+    - memory-profiler==0.61.0
+    - line-profiler==4.1.1
+    
+    # Documentation
+    - sphinx==7.1.2
+    - sphinx-rtd-theme==1.3.0
+    
+    # Version Control
+    - gitpython==3.1.32
+
+# Environment Variables
+variables:
+  PYTHONPATH: $CONDA_PREFIX/lib/python3.10/site-packages
+  CUDA_VISIBLE_DEVICES: "0"  # Use first GPU by default
+  TOKENIZERS_PARALLELISM: "false"  # Avoid tokenizer warnings
+  TRANSFORMERS_CACHE: "$HOME/.cache/huggingface/transformers"
+  HF_HOME: "$HOME/.cache/huggingface"
+
+# Post-installation setup
+# Run these commands after environment creation:
+# conda activate mdc-ml
+# python -m spacy download en_core_web_sm
+# python -c "import nltk; nltk.download('punkt'); nltk.download('stopwords')"
+# python -c "import transformers; transformers.utils.move_cache()"
+
+# Usage Instructions:
+# 1. Create environment: conda env create -f environment.yml
+# 2. Activate environment: conda activate mdc-ml
+# 3. Verify installation: python -c "import torch; print(torch.cuda.is_available())"
+# 4. Run tests: pytest tests/
+# 5. Start Jupyter: jupyter lab
+
+# For updating the environment:
+# conda env update -f environment.yml --prune
+
+# For exporting current environment:
+# conda env export > environment_current.yml
+
+# Platform-specific notes:
+# - Windows: Ensure Visual Studio Build Tools are installed
+# - macOS: May need to install Xcode command line tools
+# - Linux: Ensure CUDA drivers are properly installed for GPU support
+
+# Memory requirements:
+# - Minimum: 8GB RAM
+# - Recommended: 16GB+ RAM for large models
+# - GPU: 6GB+ VRAM for SciBERT fine-tuning
+
+# Troubleshooting:
+# - If conda is slow, try: conda config --set channel_priority strict
+# - For SSL issues: conda config --set ssl_verify false (temporary)
+# - For package conflicts: conda clean --all && conda update --all
