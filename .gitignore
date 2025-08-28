@@ -1,4 +1,144 @@
+# Make Data Count - Professional .gitignore
+
+# ============================================================================
+# DATA FILES (Competition Data - Never Commit)
+# ============================================================================
+data/
+train/
+test/
+*.csv
+*.pdf
+*.xml
+*.json
+*.jsonl
+*.parquet
+*.feather
+*.h5
+*.hdf5
+*.pkl
+*.pickle
+*.joblib
+
+# ============================================================================
+# PYTHON
+# ============================================================================
 __pycache__/
-docs/
-/test/
-/train/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+*.manifest
+*.spec
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Testing & Coverage
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# ============================================================================
+# MACHINE LEARNING & DATA SCIENCE
+# ============================================================================
+# Model files
+models/
+*.pt
+*.pth
+*.ckpt
+*.model
+*.bin
+*.safetensors
+
+# Logs and monitoring
+logs/
+*.log
+wandb/
+mlruns/
+.mlflow/
+tensorboard_logs/
+lightning_logs/
+
+# Data processing cache
+.cache/
+cache/
+tmp/
+temp/
+
+# ============================================================================
+# IDE & EDITORS
+# ============================================================================
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+*.swp
+*.swo
+*~
+
+# ============================================================================
+# COMPETITION SPECIFIC
+# ============================================================================
+.kaggle/
+kaggle.json
+submission*.csv
+output/
+results/
+experiments/
+checkpoints/
+saved_models/
+
+# ============================================================================
+# DOCUMENTATION
+# ============================================================================
+docs/_build/
+docs/_static/
+docs/_templates/
+
+# ============================================================================
+# SECURITY & CREDENTIALS
+# ============================================================================
+.env.local
+.env.production
+.env.staging
+secrets.json
+credentials.json
+*.key
+*.pem
+*.crt
